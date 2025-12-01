@@ -24,6 +24,7 @@ The `setup.sh` script is idempotent (safe to run multiple times) and automates t
 ### Requirements
 
   * **macOS** or **Linux** (using `bash`, `curl`, and Homebrew).
+  * Font installed at system level - [FiraMono nerd Font](https://www.nerdfonts.com/font-downloads) Starship uses it in the current configuration for theme.
 
 ### Steps
 
