@@ -1,0 +1,141 @@
+# starship.toml
+# Purpose: One colorful, informative prompt shared across zsh and Nushell.
+# Docs: https://starship.rs/config/
+
+add_newline = true                      # Add a blank line between prompts for readability.
+command_timeout = 10000                  # Max time (ms) a command module can take.
+
+format = """
+[](fg:#2c2e34)\
+$username\
+$hostname\
+[](fg:#2c2e34 bg:#414559)\
+$shell\
+[](fg:#2c2e34 bg:#414539)\
+$directory\
+[](fg:#414559 bg:#51576d)\
+$git_branch$git_status\
+[](fg:#51576d bg:#734f96)\
+$nodejs$python$rust$terraform$kubernetes$azure\
+[](fg:#734f96 bg:#e64553)\
+$time$status$battery\
+[](fg:#e64553)
+$line_break$character
+"""
+
+
+[azure]
+disabled = false
+format = 'on [$symbol($subscription)]($style) '
+symbol = '󰠅 '
+style = 'blue bold'
+
+[azure.subscription_aliases]
+"HelpShift -CSP" = 'work-HS'
+"Nexovia" = 'work-OWN'
+
+[battery]
+full_symbol = '🔋 '
+charging_symbol = '⚡️ '
+discharging_symbol = '💀 '
+
+[[battery.display]] # 'bold red' style and discharging_symbol when capacity is between 0% and 10%
+threshold = 10
+style = 'bold red'
+
+[[battery.display]] # 'bold yellow' style and 💦 symbol when capacity is between 10% and 30%
+threshold = 30
+style = 'bold yellow'
+discharging_symbol = '💦 '
+# when capacity is over 30%, the battery indicator will not be displayed
+
+[container]
+format = '[$symbol \[$name\]]($style) '
+
+[shell]
+fish_indicator = '󰈺 '
+powershell_indicator = '_'
+nu_indicator = 'nu_'
+zsh_indicator = 'zsh_'
+unknown_indicator = 'mystery shell'
+style = 'cyan bold'
+disabled = false
+
+[username]
+show_always = true
+style_user = "bold fg:#c6d0f5 bg:#2c2e34"
+style_root = "bold fg:#e78284 bg:#2c2e34"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)"
+style = "fg:#c6d0f5 bg:#2c2e34"
+
+[directory]
+style = "fg:#e5c890 bg:#414559"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+style = "fg:#f2d5cf bg:#51576d"
+format = "[$symbol$branch]($style) "
+
+[git_commit]
+commit_hash_length = 4
+tag_symbol = '🔖 '
+
+[git_status]
+style = "fg:#f2d5cf bg:#51576d"
+format = "[$all_status$ahead_behind]($style)"
+conflicted = "✖"
+stashed = " "
+modified = " "
+staged = " "
+deleted = " "
+untracked = " "
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+
+[nodejs]
+symbol = "󰎙 "
+style = "fg:#a6d189 bg:#734f96"
+format = "[$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style = "fg:#99d1db bg:#734f96"
+format = "[$symbol($version)($virtualenv)]($style) "
+
+[terraform]
+symbol = "terraform"
+style = "fg:#babbf1 bg:#734f96"
+format = "[$symbol$workspace]($style) "
+
+[kubernetes]
+symbol = "󰠳 "
+style = "fg:#8caaee bg:#734f96"
+disabled = false
+format = "[$symbol$context(::$namespace)]($style) "
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = "fg:#232634 bg:#e64553"
+format = "[$time]($style) "
+
+[status]
+disabled = false
+symbol = "✗"
+success_symbol = "✔"
+style = "fg:#232634 bg:#e64553"
+format = " [$symbol]($style)"
+
+[character]
+success_symbol = "[❯](bold fg:#a6d189)"
+error_symbol = "[❯](bold fg:#e78284)"
+vimcmd_symbol = "[❮](bold fg:#8caaee)"
